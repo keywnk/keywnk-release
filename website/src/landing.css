@@ -1,0 +1,155 @@
+:root {
+	--accent: color-mix(in srgb, var(--lagoon-deep) 65%, var(--sea-ink));
+}
+
+kbd {
+	display: inline-block;
+	padding: 0.1em 0.48em;
+	border: 1px solid var(--line);
+	border-radius: 0.4em;
+	background: var(--surface-strong);
+	box-shadow: 0 2px var(--line);
+	color: var(--sea-ink);
+	font: 600 0.85em / 1.5 var(--font-sans);
+}
+
+.preview svg {
+	width: 1.15rem;
+	height: 1.15rem;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.7;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.preview label {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.6rem clamp(0.6rem, 4vw - 0.2rem, 1.3rem);
+	border-radius: 2rem;
+	font-size: clamp(0.85rem, 4vw, 0.95rem);
+	font-weight: 600;
+	color: var(--sea-ink-soft);
+	cursor: pointer;
+}
+
+.preview label:hover {
+	color: var(--sea-ink);
+}
+
+.preview label:has(:checked) {
+	color: var(--foam);
+}
+
+.preview .indicator {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border-radius: inherit;
+	pointer-events: none;
+	transform-origin: left;
+}
+
+.preview :checked + .indicator {
+	background: var(--sea-ink);
+}
+
+.preview label:has(:focus-visible) {
+	outline: 2px solid var(--lagoon-deep);
+	outline-offset: 2px;
+}
+
+.preview:has([value="workspace"]:checked) :is(p, #full-size picture).commands,
+.preview:has([value="commands"]:checked) :is(p, #full-size picture).workspace {
+	display: none;
+}
+
+.screenshot {
+	display: grid;
+	isolation: isolate;
+	width: 100%;
+	padding: clamp(4px, 1vw, 10px);
+	border: 1px solid var(--line);
+	border-radius: 2.5% / 3.75%;
+	background: linear-gradient(
+		130deg,
+		var(--hero-a),
+		var(--inset-glint),
+		var(--hero-b)
+	);
+	box-shadow: 0 24px 60px -24px rgb(20 82 74 / 32%);
+	cursor: zoom-in;
+}
+
+.screenshot picture {
+	grid-area: 1 / 1;
+	visibility: hidden;
+	opacity: 0;
+}
+
+.preview:has([value="workspace"]:checked) .screenshot .workspace,
+.preview:has([value="commands"]:checked) .screenshot .commands {
+	visibility: visible;
+	opacity: 1;
+	z-index: 1;
+}
+
+.preview img {
+	border-radius: 1.5% / 2.25%;
+}
+
+#full-size {
+	margin: auto;
+	width: min(96vw, 1200px, max(960px, 132dvh));
+	max-height: calc(100dvh - 2rem);
+	border-radius: 14px;
+	background: transparent;
+}
+
+#full-size::backdrop {
+	background: rgb(5 20 26 / 76%);
+}
+
+#full-size img {
+	width: 100%;
+	min-width: 960px;
+	max-width: none;
+}
+
+#full-size button {
+	z-index: 1;
+	position: fixed;
+	top: 1rem;
+	right: 1rem;
+	padding: 0.7rem;
+	border-radius: 50%;
+	background: var(--foam);
+	color: var(--sea-ink);
+	cursor: pointer;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.preview label {
+		transition: color 0.16s ease;
+	}
+
+	.screenshot picture {
+		transition:
+			opacity 0.24s ease,
+			visibility 0.24s;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.rise-in {
+		animation: none;
+	}
+
+	.nav-link,
+	.nav-link::after {
+		transition: none;
+	}
+}
